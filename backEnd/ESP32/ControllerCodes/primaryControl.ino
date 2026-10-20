@@ -440,24 +440,24 @@ void homeToVial(int vialNumber) {
     // Move to the specified vial position
     switch (vialNumber) {
         case 1:
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 1018, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 1035, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             break;
         case 2:
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 763, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 780, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             break;
         case 3:
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 518, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 520, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             break;
         case 4:
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 263, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             break;
         case 5:
             moveStepper(Xmotor, X_dirPin, X_enablePin, 20, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             break;
         default:
             Serial.println("ERR INVALID_VIAL_NUMBER");
@@ -650,14 +650,14 @@ void serialComm (const String &command) {
         if (currentLocation == "VIAL1") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
             Serial.println("DONE");
         } else {
             homeToVial(1);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
         }
     }
@@ -666,15 +666,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL1") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 515, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
             Serial.println("DONE");
         } else {
             homeToVial(1);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 515, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
         }
     }
@@ -683,15 +683,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL1") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 775, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
             Serial.println("DONE");
         } else {
             homeToVial(1);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 775, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
         }
     }
@@ -700,15 +700,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL1") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 1000, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 1015, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
             Serial.println("DONE");
         } else {
             homeToVial(1);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 1000, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 1015, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
         }
     }
@@ -721,14 +721,14 @@ void serialComm (const String &command) {
         if (currentLocation == "VIAL2") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
             Serial.println("DONE");
         } else {
             homeToVial(2);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
         }
     }
@@ -737,15 +737,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL2") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
             Serial.println("DONE");
         } else {
             homeToVial(2);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
         }
     }
@@ -754,15 +754,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL2") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 520, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
             Serial.println("DONE");
         } else {
             homeToVial(2);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 520, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
         }
     }
@@ -772,14 +772,14 @@ void serialComm (const String &command) {
         if (currentLocation == "VIAL2") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 760, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
             Serial.println("DONE");
         } else {
             homeToVial(2);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
             moveStepper(Xmotor, X_dirPin, X_enablePin, 760, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
         }
     }
@@ -791,15 +791,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL3") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 515, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
             Serial.println("DONE");
         } else {
             homeToVial(3);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 515, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
         }
     }
@@ -808,15 +808,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL3") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
             Serial.println("DONE");
         } else {
             homeToVial(3);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
         }
     }
@@ -825,15 +825,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL3") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
             Serial.println("DONE");
         } else {
             homeToVial(3);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL4";
         }
     }
@@ -842,14 +842,14 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL3") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 500, false);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL5";
             Serial.println("DONE");
         } else {
             homeToVial(3);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, false);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 500, false);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL5";
         }
@@ -862,15 +862,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL4") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 775, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
             Serial.println("DONE");
         } else {
             homeToVial(4);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 775, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
         }
     }
@@ -879,15 +879,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL4") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 520, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
             Serial.println("DONE");
         } else {
             homeToVial(4);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 520, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
         }
     }
@@ -896,15 +896,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL4") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
             Serial.println("DONE");
         } else {
             homeToVial(4);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 260, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL3";
         }
     }
@@ -913,15 +913,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL4") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 245, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 240, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
             Serial.println("DONE");
         } else {
             homeToVial(4);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 245, false);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 240, false);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL5";
         }
     }
@@ -933,15 +933,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL5") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 1000, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 1015, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
             Serial.println("DONE");
         } else {
             homeToVial(5);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 1000, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 1015, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL1";
         }
     }
@@ -950,15 +950,15 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL5") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 765, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
             Serial.println("DONE");
         } else {
             homeToVial(5);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 765, true);
-            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 760, true);
+            moveStepper(Zmotor, Z_dirPin, Z_enablePin, 65000, true);
             currentLocation = "VIAL2";
         }
     }
@@ -967,14 +967,14 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL5") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 500, true);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL3";
             Serial.println("DONE");
         } else {
             homeToVial(5);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 510, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 500, true);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL3";
         }
@@ -984,14 +984,14 @@ void serialComm (const String &command) {
         Serial.println("ACK");
         if (currentLocation == "VIAL5") {
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 240, true);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL4";
             Serial.println("DONE");
         } else {
             homeToVial(5);
             homePosition(Zmotor, Z_endRacePin, Z_enablePin, Z_maxStepHome);
-            moveStepper(Xmotor, X_dirPin, X_enablePin, 255, true);
+            moveStepper(Xmotor, X_dirPin, X_enablePin, 240, true);
             moveStepper(Zmotor, Z_dirPin, Z_enablePin, 63000, true);
             currentLocation = "VIAL4";
         }
