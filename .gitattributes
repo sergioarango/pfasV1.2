@@ -1,0 +1,5 @@
+* text=auto
+
+# Shell scripts must always use LF line endings, even on Windows,
+# otherwise they fail to run on Linux/Raspberry Pi (e.g. "set -euo pipefail" errors).
+*.sh text eol=lf

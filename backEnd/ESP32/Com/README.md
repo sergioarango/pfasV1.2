@@ -16,23 +16,85 @@ The GUI supports:
 - `install_windows.bat` - One-click Windows installer
 - `uninstall_windows.bat` - One-click Windows uninstall helper
 - `start_gui.bat` - Launch script for the GUI
+- `install_raspberry_pi.sh` - Raspberry Pi OS installer
+- `start_gui_raspberry_pi.sh` - Raspberry Pi OS GUI launcher
 - `detect_esp32_port.py` - Helper that auto-detects COM port and updates env file
 - `requirements.txt` - Python dependency list
 
-## Requirements
+## Windows requirements
 
 - Windows 10/11
 - USB connection to ESP32
 - Arduino Serial Monitor closed while using this app
 
-## Quick install (recommended)
+## Raspberry Pi OS installation using a USB drive
+
+This installs the **ESP32 motor control GUI**, not Raspberry Pi OS or the
+ESP32 firmware. You need Raspberry Pi OS with a desktop, Python 3.10 or newer,
+an internet connection for installation, and an account with `sudo` access.
+The ESP32 must already have the controller firmware flashed.
+
+1. On the computer with the project, copy the project folder to a USB drive.
+   Keep `backEnd/ESP32/Com` and `env` in their original locations relative to
+   the project root. Do not copy `.venv`, `.venv-pi`, or `__pycache__` folders;
+   environments created on another computer cannot be reused on the Pi.
+   The `env/.env` file may contain local settings; only transfer it if appropriate.
+2. Eject the drive, connect it to the Pi, and use the file manager to copy the
+   project folder to your home directory. The instructions below assume the
+   copied folder is named `pfasV1.2`. Run from the Pi's local copy, not the USB
+   drive, so it remains available after the drive is removed.
+3. Open a terminal on the Pi and run:
+
+   ```bash
+   cd "$HOME/pfasV1.2/backEnd/ESP32/Com"
+   bash install_raspberry_pi.sh
+   ```
+
+   Enter your password when prompted. The installer uses `apt` to install
+   Python, virtual-environment support, and Tkinter, then installs the Python
+   requirements into `.venv-pi`. It does not change `env/.env`.
+4. Connect the flashed ESP32 by USB. Close the Arduino Serial Monitor and run:
+
+   ```bash
+   .venv-pi/bin/python detect_esp32_port.py
+   ```
+
+   This **overwrites** `MOTOR_PORT` and `MOTOR_BAUD` in the copied project's
+   `env/.env`. Check the selected port if more than one device is listed. If
+   detection fails or chooses the wrong device, edit that file manually; a Pi
+   port is typically `/dev/ttyUSB0` or `/dev/ttyACM0`, not a Windows `COM` port.
+   Use `ls /dev/ttyUSB* /dev/ttyACM*` to help identify the port; a missing
+   pattern may produce a harmless error.
+5. If the serial port cannot be opened because of permissions, add your account
+   to the port's group (commonly `dialout` on Raspberry Pi OS):
+
+   ```bash
+   ls -l /dev/ttyUSB0  # substitute your actual port
+   sudo usermod -aG dialout "$USER"
+   ```
+
+   If the group shown by `ls -l` is not `dialout`, use that group name instead.
+   Log out and back in (or reboot) for the group membership to take effect.
+6. From a terminal in the Pi desktop, start the GUI:
+
+   ```bash
+   cd "$HOME/pfasV1.2/backEnd/ESP32/Com"
+   bash start_gui_raspberry_pi.sh
+   ```
+
+For later use, repeat step 6; reinstall only when needed. The USB drive is no
+longer required. If the port changes, rerun the detector or update `env/.env`.
+Installation requires internet access; the USB drive supplies the project
+files, not the Raspberry Pi OS packages or Python dependencies.
+
+## Windows quick install (recommended)
 
 1. Open this folder: `backEnd/ESP32/Com`
 2. Double-click `install_windows.bat`
 3. Wait until the installer finishes
 4. Use the Desktop icon `PFAS ESP32 Control`
 
-## What the installer does
+## What the Windows installer does
 
 `install_windows.bat` performs these steps:
 
@@ -59,7 +121,7 @@ MOTOR_BAUD=115200
 
 If auto-detection picks the wrong port, edit `MOTOR_PORT` manually.
 
-## Manual installation (alternative)
+## Windows manual installation (alternative)
 
 Use this only if you do not want to run the batch installer.
 
@@ -217,7 +279,7 @@ After initial installation, use:
 
 No need to reinstall unless dependencies or Python environment changed.
 
-## Uninstall process
+## Windows uninstall process
 
 You can remove the local app setup without deleting project source code.
 
